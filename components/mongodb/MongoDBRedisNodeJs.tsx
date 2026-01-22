@@ -94,6 +94,36 @@ export function MongoDBRedisNodeJs({ htmlBlocks }: { htmlBlocks: string[] }) {
             dangerouslySetInnerHTML={{ __html: htmlBlocks[2] }}
           />
         </div>
+        <div
+          id="create-collection"
+          className={`flex flex-col transition-colors
+    ${activeId === "create-collection" ? "bg-yellow-600" : ""}
+  `}>
+          <div
+            className="space-y-2 mt-4"
+            dangerouslySetInnerHTML={{ __html: htmlBlocks[3] }}
+          />
+        </div>
+        <div
+          id="create-collection"
+          className={`flex flex-col transition-colors
+    ${activeId === "create-collection" ? "bg-yellow-600" : ""}
+  `}>
+          <div
+            className="space-y-2 mt-4"
+            dangerouslySetInnerHTML={{ __html: htmlBlocks[4] }}
+          />
+        </div>
+        <div
+          id="create-collection"
+          className={`flex flex-col transition-colors
+    ${activeId === "create-collection" ? "bg-yellow-600" : ""}
+  `}>
+          <div
+            className="space-y-2 mt-4"
+            dangerouslySetInnerHTML={{ __html: htmlBlocks[5] }}
+          />
+        </div>
       </div>
     </>
   );

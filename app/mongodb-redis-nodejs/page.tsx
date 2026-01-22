@@ -39,7 +39,7 @@ export default async function MongoDBRedisNodeJsPage() {
  
   `,
     `
-  - Exmaple 1
+  - Setup
   
   npm init -y
   npm install express mongoose redis dotenv
@@ -106,7 +106,28 @@ export default async function MongoDBRedisNodeJsPage() {
 
   module.exports = redis;
 
-  - - - - - - - - - - - - - - 
+  - - - - - 
+
+  app.js
+
+  require("dotenv").config();
+  require("./mongo");
+  require("./redis");
+
+  const express = require("express");
+  const userRoutes = require("./routes/user.route");
+
+  const app = express();
+  app.use(express.json());
+
+  app.use("/users", userRoutes);
+
+  app.listen(process.env.PORT, () => {
+    console.log("Server running");
+  });
+
+  `,
+    `
 
   CRUD + Cache Logic (หัวใจสำคัญ)
 
@@ -195,29 +216,9 @@ export default async function MongoDBRedisNodeJsPage() {
 
   module.exports = router;
 
-  - - - - - - - - - - - - - - 
-
-  app.js
-
-  require("dotenv").config();
-  require("./mongo");
-  require("./redis");
-
-  const express = require("express");
-  const userRoutes = require("./routes/user.route");
-
-  const app = express();
-  app.use(express.json());
-
-  app.use("/users", userRoutes);
-
-  app.listen(process.env.PORT, () => {
-    console.log("Server running");
-  });
-
-  - - - - - - - - - - - - - - 
-
-  Flow ที่เกิดขึ้นจริง (Production Pattern)
+  `,
+    `
+  - Flow ที่เกิดขึ้นจริง (Production Pattern)
 
   GET /users/123
     ↓
@@ -242,6 +243,7 @@ export default async function MongoDBRedisNodeJsPage() {
   - - - - - - - - - - - - - - 
 
   - สรุปให้จำง่าย
+
   MongoDB → CRUD จริง
 
   Redis → Cache
@@ -249,7 +251,6 @@ export default async function MongoDBRedisNodeJsPage() {
   Redis หาย → MongoDB ยังอยู่
 
   Cache miss → rebuild เอง
-
   `,
   ];
 
